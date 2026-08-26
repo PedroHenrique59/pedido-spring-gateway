@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pedido-lab
+description: Laboratório de microservices Java/Spring
+type: application
+version: 0.1.0
+appVersion: "1.0"

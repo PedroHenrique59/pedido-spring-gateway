@@ -1,0 +1,21 @@
+server.port: 8084
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5436/notificationdb}
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:app}
+  jpa.hibernate.ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.notification"
+        spring.json.value.default.type: "com.example.notification.NotificationConsumer$OrderCreatedEvent"
+        spring.json.use.type.headers: false
+    listener:
+      missing-topics-fatal: false
+management.endpoints.web.exposure.include: health,info,prometheus,metrics

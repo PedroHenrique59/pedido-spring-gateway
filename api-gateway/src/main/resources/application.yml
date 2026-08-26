@@ -1,0 +1,19 @@
+server.port: 8080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth
+          uri: ${AUTH_URL:http://localhost:8081}
+          predicates: [Path=/auth/**]
+        - id: orders
+          uri: ${ORDER_URL:http://localhost:8082}
+          predicates: [Path=/orders/**]
+        - id: payments
+          uri: ${PAYMENT_URL:http://localhost:8083}
+          predicates: [Path=/payments/**]
+        - id: notifications
+          uri: ${NOTIFICATION_URL:http://localhost:8084}
+          predicates: [Path=/notifications/**]
+management.endpoints.web.exposure.include: health,info,prometheus,metrics
+app.jwt.secret: ${JWT_SECRET:change-me-in-lab-use-a-long-secret-key}

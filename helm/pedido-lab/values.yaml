@@ -1,0 +1,4 @@
+replicaCount: 1
+image:
+  pullPolicy: IfNotPresent
+jwtSecret: change-me-in-lab-use-a-long-secret-key

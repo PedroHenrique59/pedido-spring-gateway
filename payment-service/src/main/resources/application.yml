@@ -1,0 +1,10 @@
+server:
+  port: 8083
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/paymentdb}
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:app}
+  jpa.hibernate.ddl-auto: update
+management.endpoints.web.exposure.include: health,info,prometheus,metrics
+app.jwt.secret: ${JWT_SECRET:change-me-in-lab-use-a-long-secret-key}
