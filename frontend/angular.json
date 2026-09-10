@@ -19,9 +19,12 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": {"buildTarget": "pedido-lab-frontend:build"}
+          "options": {"buildTarget": "pedido-lab-frontend:build", "proxyConfig": "proxy.conf.json"}
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
